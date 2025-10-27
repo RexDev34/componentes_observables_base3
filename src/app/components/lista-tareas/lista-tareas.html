@@ -1,0 +1,21 @@
+<h2>Lista de Tareas (Completadas y en Mayúsculas)</h2>
+
+<div *ngIf="tareasFiltradas$ | async as tareas; else loading">
+
+  <div *ngIf="tareas.length === 0; else lista">
+    <p>No hay tareas completadas para mostrar.</p>
+  </div>
+
+  <ng-template #lista>
+    <ul>
+      <li *ngFor="let tarea of tareas">
+        {{ tarea.nombre }} (ID: {{ tarea.id }})
+      </li>
+    </ul>
+  </ng-template>
+
+</div>
+
+<ng-template #loading>
+  <p>Cargando tareas...</p>
+</ng-template>
